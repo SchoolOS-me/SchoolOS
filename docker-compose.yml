@@ -30,34 +30,15 @@ services:
         condition: service_started
       db:
         condition: service_healthy
-      redis:
-        condition: service_healthy
     restart: unless-stopped
     links:
       - db
-      - redis
     environment:
       - AWS_ACCESS_KEY_ID=foo
       - AWS_SECRET_ACCESS_KEY=bar
       - AWS_DEFAULT_REGION=eu-west-1
     stdin_open: true
     tty: true
-
-  celery_beat:
-    image: '${PROJECT_NAME}/backend'
-    command: ["./scripts/runtime/run_celery_beat.sh"]
-    restart: always
-    depends_on:
-      backend:
-        condition: service_started
-
-  celery_default:
-    image: '${PROJECT_NAME}/backend'
-    command: ["./scripts/runtime/run_celery_worker_default.sh"]
-    restart: always
-    depends_on:
-      backend:
-        condition: service_started
 
   workers:
     build:
@@ -68,17 +49,6 @@ services:
         condition: service_healthy
     links:
       - db
-
-  redis:
-    image: redis:7.2.4-alpine
-    restart: always
-    ports:
-      - '6379:6379'
-    healthcheck:
-      test: [ "CMD", "redis-cli", "--raw", "incr", "ping" ]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
   stripemock:
     image: stripe/stripe-mock:v0.170.0

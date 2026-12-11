@@ -93,9 +93,7 @@ class TestSendSubscriptionErrorEmail:
 
         webhook_event.invoke_webhook_handlers()
 
-        send_email.apply_async.assert_called_with(
-            (subscription.customer.subscriber.email, notifications.SubscriptionErrorEmail.name, None)
-        )
+        send_email.assert_called_once_with(subscription.customer.subscriber.email, notifications.SubscriptionErrorEmail.name, None)
 
     @patch('common.emails.send_email')
     def test_send_email_on_invoice_payment_required(self, send_email, webhook_event_factory, subscription):
@@ -112,9 +110,7 @@ class TestSendSubscriptionErrorEmail:
 
         webhook_event.invoke_webhook_handlers()
 
-        send_email.apply_async.assert_called_with(
-            (subscription.customer.subscriber.email, notifications.SubscriptionErrorEmail.name, None)
-        )
+        send_email.assert_called_once_with(subscription.customer.subscriber.email, notifications.SubscriptionErrorEmail.name, None)
 
 
 class TestSendTrialExpiresSoonEmail:
@@ -127,12 +123,10 @@ class TestSendTrialExpiresSoonEmail:
 
         webhook_event.invoke_webhook_handlers()
 
-        send_email.apply_async.assert_called_with(
-            (
-                customer.subscriber.email,
-                notifications.TrialExpiresSoonEmail.name,
-                {'expiry_date': '2021-03-30T11:23:45Z'},
-            )
+        send_email.assert_called_once_with(
+            customer.subscriber.email,
+            notifications.TrialExpiresSoonEmail.name,
+            {'expiry_date': '2021-03-30T11:23:45Z'},
         )
 
 

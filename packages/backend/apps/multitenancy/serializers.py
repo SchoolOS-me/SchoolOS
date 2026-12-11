@@ -5,9 +5,8 @@ from django.contrib.auth.models import BaseUserManager
 from django.utils.translation import gettext_lazy as _
 from django.db.models import Q
 from django.utils import timezone
-from graphql_relay import to_global_id
-
-from common.graphql.field_conversions import TextChoicesFieldType
+from common.rest.field_conversions import TextChoicesFieldType
+from common.global_ids import to_global_id
 from . import models, notifications
 from .constants import TenantType, TenantUserRole
 from .services.membership import create_tenant_membership

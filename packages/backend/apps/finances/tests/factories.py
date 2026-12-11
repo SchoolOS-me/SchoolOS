@@ -18,7 +18,7 @@ class CustomerFactory(factory.django.DjangoModelFactory):
     livemode = False
     currency = 'usd'
     tax_exempt = enums.CustomerTaxExempt.none
-    subscriber = factory.SubFactory(multitenancy_factories.TenantFactory)
+    subscriber = factory.SubFactory(multitenancy_factories.UserFactory)
     email = factory.LazyAttribute(lambda obj: obj.subscriber.email)
 
 

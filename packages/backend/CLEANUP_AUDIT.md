@@ -36,7 +36,6 @@ Validate before removal.
 - `POST /api/auth/token/refresh/`
 - `POST /api/auth/password/reset/`
 - `POST /api/auth/password/reset/confirm/`
-- `GET /api/content/contentful-hook/`
 - `api/finances/stripe/*` (djstripe URLs)
 - `POST /api/attendance/sessions/`
 - `GET /api/attendance/sessions/list/`
@@ -58,4 +57,4 @@ Validate before removal.
 
 1. Route cleanup: remove unused auth token/password-reset endpoints only if not needed.
 2. Attendance/academics teacher-parent endpoints: remove if product scope excludes them.
-3. Optional app pruning from `INSTALLED_APPS`: `content`, `notifications`, `websockets`, `integrations`, `finances` only after confirming no dependency.
+3. Optional app pruning from `INSTALLED_APPS`: `content`, `notifications`, `integrations`, `finances` only after confirming no dependency. The unused `websockets` app and Contentful webhook runtime path have been removed; the content contact endpoint remains.

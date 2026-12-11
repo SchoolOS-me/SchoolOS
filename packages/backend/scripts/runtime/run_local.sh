@@ -20,7 +20,6 @@ wait_for_s3
 
 echo "LocalStack fixtures installed"
 
-python manage.py contentful_sync
 python manage.py migrate
 
 if (echo "$STRIPE_LIVE_SECRET_KEY" | grep -q "<CHANGE_ME>") && (echo "$STRIPE_TEST_SECRET_KEY" | grep -q "<CHANGE_ME>"); then

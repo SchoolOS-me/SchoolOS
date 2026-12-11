@@ -1,4 +1,4 @@
-from graphql_relay import to_global_id
+from common.global_ids import to_global_id
 from django.contrib.auth import get_user_model
 
 from ..models import Tenant, TenantMembership

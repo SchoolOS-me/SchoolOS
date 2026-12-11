@@ -75,7 +75,6 @@ USAGE
 - [`saas up`](#saas-up)
 - [`saas webapp build`](#saas-webapp-build)
 - [`saas webapp deploy`](#saas-webapp-deploy)
-- [`saas webapp graphql download-schema`](#saas-webapp-graphql-download-schema)
 - [`saas webapp lint`](#saas-webapp-lint)
 - [`saas webapp secrets`](#saas-webapp-secrets)
 - [`saas webapp test`](#saas-webapp-test)
@@ -1016,23 +1015,6 @@ EXAMPLES
 ```
 
 _See code: [dist/commands/webapp/deploy.js](https://github.com/apptension/saas-boilerplate/blob/v2.0.3/dist/commands/webapp/deploy.js)_
-
-## `saas webapp graphql download-schema`
-
-Download graphql schemas and merge them
-
-```
-USAGE
-  $ saas webapp graphql download-schema
-
-DESCRIPTION
-  Download graphql schemas and merge them
-
-EXAMPLES
-  $ saas webapp graphql download-schema
-```
-
-_See code: [dist/commands/webapp/graphql/download-schema.js](https://github.com/apptension/saas-boilerplate/blob/v2.0.3/dist/commands/webapp/graphql/download-schema.js)_
 
 ## `saas webapp lint`
 

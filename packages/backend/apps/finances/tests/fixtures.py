@@ -1,13 +1,23 @@
 import pytest
 import pytest_factoryboy
 import stripe
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from djstripe.models import Account
+from rest_framework.test import APIClient
 
 from . import factories
 from .. import constants
 
 User = get_user_model()
+
+
+@pytest.fixture
+def api_client_admin():
+    settings.ALLOWED_HOSTS.append("admin")
+    client = APIClient()
+    client.defaults["HTTP_HOST"] = "admin"
+    return client
 
 pytest_factoryboy.register(factories.CustomerFactory)
 pytest_factoryboy.register(factories.BalanceTransactionFactory)
@@ -115,7 +125,8 @@ def stripe_find_owner_account_monkey_patch():
 
 @pytest.fixture(scope='function', autouse=True)
 def stripe_proxy():
-    stripe.api_base = "http://stripemock:12111"
+    stripe.api_base = "http://127.0.0.1:12111"
+    stripe.api_key = "sk_test_local"
 
 
 @pytest.fixture(scope='function', autouse=True)

@@ -3,7 +3,6 @@ import { getEnvStackName, loadEnvSettings } from '@sb/infra-core';
 
 import { ApiStack } from './stacks/api';
 import { MigrationsStack } from './stacks/migrations';
-import { CeleryStack } from './stacks/celeryWorkers';
 
 (async () => {
   const envSettings = await loadEnvSettings();
@@ -17,7 +16,4 @@ import { CeleryStack } from './stacks/celeryWorkers';
     envSettings,
   });
 
-  new CeleryStack(app, getEnvStackName('CeleryStack', envSettings), {
-    envSettings,
-  });
 })();

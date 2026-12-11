@@ -59,37 +59,10 @@ Storybook server will start on port `5002`.
 
 ---
 
-### `pnpm nx start:app`
-
-It will start [Vite](https://vitejs.dev/) web application development server along with
-[`pnpm nx webapp:graphql:generate-types:watch`](#pnpm-nx-run-webappgraphqlgenerate-typeswatch).
-
----
-
-### `pnpm nx run webapp:graphql:download-schema`
-
-It downloads and saves GraphQL schemas from back-end API and Contentful API. This should be run after every API schema
-change and before generating TypeScript types by calling
-[`pnpm nx run webapp:graphql:generate-types`](#pnpm-nx-run-webappgraphqlgenerate-types).
-
-You can find more about updating GraphQL schema [here](../../working-with-sb/graphql/web-app/update-schema)
-
----
-
-### `pnpm nx run webapp:graphql:generate-types`
-
-### `pnpm nx run webapp:graphql:generate-types:watch`
-
-Alias commands for [`pnpm nx run webapp-api-client:graphql:generate-types`](../webapp-api-client/commands#pnpm-nx-run-webapp-api-clientgraphqlgenerate-types) and
-[`pnpm nx run webapp-api-client:graphql:generate-types:watch`](../webapp-api-client/commands#pnpm-nx-run-webapp-api-clientgraphqlgenerate-typeswatch)
-
----
-
 ### `pnpm nx run webapp:build`
 
 
-Regenerate types by calling [`pnpm nx run webapp:graphql:generate-types`](#pnpm-nx-run-webappgraphqlgenerate-types) and
-builds the web application using [`vite build`](https://vitejs.dev/guide/cli.html#build) with the correct configuration.
+Builds the web application using [`vite build`](https://vitejs.dev/guide/cli.html#build) with the correct configuration.
 
 ---
 

@@ -256,7 +256,6 @@ module.exports = {
             'introduction/features/cicd',
             'introduction/features/cms',
             'introduction/features/admin',
-            'introduction/features/graphql',
             'introduction/features/assets',
             'introduction/features/workers',
             'introduction/features/crud',
@@ -376,74 +375,6 @@ module.exports = {
         },
         {
           type: 'category',
-          label: 'Working with GraphQL',
-          link: {
-            type: 'generated-index',
-            title: 'Working with GraphQL',
-            slug: '/working-with-sb/graphql',
-          },
-          items: [
-            {
-              type: 'category',
-              label: 'Conventions',
-
-              link: {
-                type: 'generated-index',
-                title: 'Conventions',
-                slug: '/working-with-sb/graphql/conventions',
-              },
-              items: ['working-with-sb/graphql/conventions/errors-format'],
-            },
-            {
-              type: 'category',
-              label: 'Web app',
-
-              link: {
-                type: 'generated-index',
-                title: 'Web app',
-                slug: '/working-with-sb/graphql/web-app',
-              },
-              items: [
-                {
-                  type: 'doc',
-                  id: 'working-with-sb/graphql/web-app/component-with-query',
-                  label: 'Fetch data from back-end',
-                },
-                {
-                  type: 'doc',
-                  id: 'working-with-sb/graphql/web-app/form-with-mutation',
-                  label: 'Form component with mutation',
-                },
-                'working-with-sb/graphql/web-app/update-schema',
-                'working-with-sb/graphql/web-app/use-fragments',
-              ],
-            },
-            {
-              type: 'category',
-              label: 'Backend',
-
-              link: {
-                type: 'generated-index',
-                title: 'Web app',
-                slug: '/working-with-sb/graphql/backend',
-              },
-              items: [
-                {
-                  type: 'doc',
-                  id: 'working-with-sb/graphql/backend/adding-new-mutation',
-                  label: 'Add a new mutation',
-                },
-                {
-                  type: 'doc',
-                  id: 'working-with-sb/graphql/backend/working-with-serializers',
-                  label: 'Working with serializers',
-                },
-              ],
-            },
-          ],
-        },
-        {
-          type: 'category',
           label: 'In-app notification module',
           link: {
             type: 'doc',
@@ -523,8 +454,6 @@ module.exports = {
             slug: '/working-with-sb/async-workers',
           },
           items: [
-            'working-with-sb/async-workers/run-async-job-celery',
-            'working-with-sb/async-workers/debug-async-job-celery',
             'working-with-sb/async-workers/run-async-job-lambda',
             'working-with-sb/async-workers/create-workers-module',
           ],

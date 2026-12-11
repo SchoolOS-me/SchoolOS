@@ -17,43 +17,6 @@ drf-access-policy==1.3.0
 PyJWT==2.4.0
 
 # -----------------------------
-# Channels / ASGI
-# -----------------------------
-channels==4.0.0
-channels-redis==4.2.0
-daphne==4.0.0
-uvicorn==0.27.1
-uvloop==0.19.0
-websockets==12.0
-
-# -----------------------------
-# GraphQL
-# -----------------------------
-graphene==3.2.1
-graphene-django==3.0.0
-graphql-core==3.2.3
-graphql-relay==3.2.0
-promise==2.3
-django-channels-graphql-ws @ https://github.com/apptension/DjangoChannelsGraphqlWs/archive/refs/tags/v1.0.0rc7.tar.gz#sha256=90cbb41958458624eb18accbbebd6489c51f43e63785430d0ea1938b7826f9c6
-graphene-file-upload==1.3.0
-
-# -----------------------------
-# Celery / Async
-# -----------------------------
-celery==5.4.0
-kombu==5.3.7
-billiard==4.2.0
-amqp==5.2.0
-vine==5.1.0
-flower==2.0.1
-
-# -----------------------------
-# Redis / Cache
-# -----------------------------
-redis==5.0.1
-django-redis==5.4.0
-
-# -----------------------------
 # AWS
 # -----------------------------
 boto3==1.26.58
@@ -102,12 +65,14 @@ anyio==4.2.0
 # -----------------------------
 python-dotenv==0.20.0
 python-dateutil==2.8.2
+six==1.16.0
 humanize==4.9.0
 inflection==0.5.1
 hashids==1.3.1
 jsonschema==3.2.0
 MarkupSafe==2.1.1
 Jinja2==3.1.2
+pydantic==1.10.22
 
 # -----------------------------
 # DB
@@ -117,7 +82,7 @@ psycopg2-binary==2.9.9
 # -----------------------------
 # Monitoring
 # -----------------------------
-sentry-sdk
+sentry-sdk~=1.36
 
 # -----------------------------
 # Dev / Test
@@ -128,21 +93,21 @@ pytest==8.2.1
 pytest-django==4.5.2
 pytest-cov==4.0.0
 pytest-dotenv==0.5.2
+pytest-factoryboy~=2.7
 pytest-mock==3.10.0
 coverage==7.1.0
 factory-boy==3.2.1
+calleee~=0.4
 Faker==13.15.0
-freezegun==1.2.2
 
 # -----------------------------
 # Docs / Tooling
 # -----------------------------
 rich==14.2.0
-watchfiles==0.21.0
-watchdog==2.3.1
 
 dj-stripe==2.8.1
 django-hosts==5.2
+setuptools>=69.0,<81.0
 coreapi==2.3.3
 django-hashid-field==3.3.7
 django-ratelimit==4.0.0

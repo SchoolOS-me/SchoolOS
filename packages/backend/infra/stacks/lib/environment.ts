@@ -3,7 +3,6 @@ import {
   EnvComponentsStack,
   MainDatabase,
   MainKmsKey,
-  MainRedisCluster,
 } from '@sb/infra-shared';
 import { Fn } from 'aws-cdk-lib';
 import { Construct } from 'constructs';
@@ -44,13 +43,6 @@ export function getBackendEnvironment(
     AWS_CLOUDFRONT_KEY_ID: Fn.importValue(
       EnvComponentsStack.getCdnSigningPublicKeyIdExportName(envSettings),
     ),
-    REDIS_CONNECTION: Fn.join('', [
-      'redis://',
-      Fn.importValue(
-        MainRedisCluster.getMainRedisClusterAddressExportName(envSettings),
-      ),
-      ':6379',
-    ]),
     VITE_WEB_APP_URL: `https://${envSettings.domains.webApp}`,
     VITE_EMAIL_ASSETS_URL: `https://${envSettings.domains.webApp}/email-assets`,
   };

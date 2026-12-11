@@ -48,7 +48,6 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", [])
 
-ASGI_APPLICATION = "config.asgi.application"
 WSGI_APPLICATION = "config.wsgi.application"
 SENTRY_DSN = env_str("SENTRY_DSN")
 SENTRY_TRACES_SAMPLE_RATE = float(env_str("SENTRY_TRACES_SAMPLE_RATE", 0.2))
@@ -64,7 +63,6 @@ STATIC_URL = env_str("STATIC_URL", "/static/")
 DEFAULT_HOST = env_str("DEFAULT_HOST", "api")
 DJSTRIPE_FOREIGN_KEY_TO_FIELD = env_str("DJSTRIPE_FOREIGN_KEY_TO_FIELD", "id")
 DJSTRIPE_WEBHOOK_VALIDATION = env_str("DJSTRIPE_WEBHOOK_VALIDATION", "retrieve_event")
-CELERY_RESULT_BACKEND = env_str("CELERY_RESULT_BACKEND", "django-db")
 EMAIL_BACKEND = env_str("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 EMAIL_HOST = env_str("EMAIL_HOST", "")
 EMAIL_PORT = env_int("EMAIL_PORT", 587)
@@ -75,6 +73,8 @@ EMAIL_HOST_PASSWORD = env_str("EMAIL_HOST_PASSWORD", "")
 EMAIL_FROM_ADDRESS = env_str("EMAIL_FROM_ADDRESS", EMAIL_HOST_USER or "noreply@schoolos.me")
 EMAIL_REPLY_ADDRESS = env_list("EMAIL_REPLY_ADDRESS", [EMAIL_FROM_ADDRESS])
 CONTACT_FORM_RECIPIENTS = env_list("CONTACT_FORM_RECIPIENTS", EMAIL_REPLY_ADDRESS)
+TENANT_INVITATION_TIMEOUT = env_int("TENANT_INVITATION_TIMEOUT", 2 * 24 * 3600)
+NOTIFICATIONS_STRATEGIES = env_list("NOTIFICATIONS_STRATEGIES", ["InAppNotificationStrategy"])
 
 
 
@@ -103,7 +103,6 @@ THIRD_PARTY_APPS = [
     "rest_framework_simplejwt.token_blacklist",
     "social_django",
     "whitenoise",
-    "channels",
     # "aws_xray_sdk.ext.django",
 ]
 
@@ -114,7 +113,6 @@ LOCAL_APPS = [
     "apps.content",
     "apps.finances",
     "apps.notifications",
-    "apps.websockets",
     "apps.integrations",
     "apps.multitenancy",
     "apps.academics",
@@ -122,7 +120,7 @@ LOCAL_APPS = [
    
 ]
 
-INSTALLED_APPS = ["daphne"] + DJANGO_CORE_APPS + THIRD_PARTY_APPS + LOCAL_APPS
+INSTALLED_APPS = DJANGO_CORE_APPS + THIRD_PARTY_APPS + LOCAL_APPS
 
 ENABLE_XRAY = env_bool("ENABLE_XRAY", False)
 
@@ -135,6 +133,7 @@ if ENABLE_XRAY:
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "django_hosts.middleware.HostsRequestMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -142,6 +141,7 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "django_hosts.middleware.HostsResponseMiddleware",
 ]
 APPEND_SLASH = False
 
@@ -225,11 +225,8 @@ DATABASES = {
 }
 
 # -------------------------------------------------------------------
-# Redis / Channels / Cache
+# Cache
 # -------------------------------------------------------------------
-
-REDIS_CONNECTION = env_str("REDIS_CONNECTION")
-
 
 CACHES = {
     "default": {
@@ -237,11 +234,6 @@ CACHES = {
     }
 }
 
-CHANNEL_LAYERS = {
-    "default": {
-        "BACKEND": "channels.layers.InMemoryChannelLayer",
-    }
-}
 XRAY_RECORDER = {
     "AUTO_INSTRUMENT": False,
 }
@@ -291,6 +283,7 @@ REST_FRAMEWORK = {
     ),
 }
 OPENAI_API_KEY = env_str("OPENAI_API_KEY", "")
+OPENAI_MODEL = env_str("OPENAI_MODEL", "gpt-3.5-turbo-instruct")
 STRIPE_ENABLED = env_bool("STRIPE_ENABLED", False)
 
 
@@ -306,28 +299,6 @@ SIMPLE_JWT = {
     "ROTATE_REFRESH_TOKENS": True,
     "BLACKLIST_AFTER_ROTATION": True,
 }
-
-# -------------------------------------------------------------------
-# Graphene / GraphQL
-# -------------------------------------------------------------------
-
-GRAPHENE = {
-    "SCHEMA": "config.schema.schema",
-    "DEFAULT_PERMISSION_CLASSES": (
-        "common.acl.policies.IsAuthenticatedFullAccess",
-    ),
-    "MIDDLEWARE": [
-        "common.middleware.SentryMiddleware",
-        "apps.multitenancy.middleware.TenantUserRoleMiddleware",
-    ],
-}
-
-# -------------------------------------------------------------------
-# Celery
-# -------------------------------------------------------------------
-
-CELERY_BROKER_URL = f"{REDIS_CONNECTION}/0"
-CELERY_BROKER_TRANSPORT_OPTIONS = {"visibility_timeout": 3600}
 
 # -------------------------------------------------------------------
 # Security

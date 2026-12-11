@@ -3,8 +3,7 @@ from django.db import models
 from django.utils.translation import gettext as _
 from io import BytesIO
 from PIL import Image
-
-from common.graphql import exceptions as graphql_exceptions
+from rest_framework.exceptions import ValidationError
 
 from .base_model import BaseModel
 
@@ -20,7 +19,7 @@ class ImageWithThumbnailMixin:
         extension = self.original.name.split(".")[-1]
         file_format = self.FILE_FORMATS.get(extension.lower())
         if not file_format:
-            raise graphql_exceptions.GraphQlValidationError(
+            raise ValidationError(
                 {self.ERROR_FIELD_NAME: [_("Unsupported image file format.")]}
             )
 

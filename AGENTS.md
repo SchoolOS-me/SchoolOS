@@ -4,17 +4,17 @@ This file is the working agreement for humans and coding agents in this reposito
 
 ## Repository shape
 
-- `packages/backend`: Django API, domain apps, GraphQL schema, background tasks, and tests.
+- `packages/backend`: Django REST API, domain apps, migrations, legacy integration paths, and tests.
 - `packages/frontend`: React/Vite application. Keep page/module code separate from API clients and shared UI.
-- `packages/workers`: asynchronous Python workers and integrations.
-- `packages/infra`: AWS/CDK infrastructure and deployment configuration.
-- `packages/internal`, `packages/contentful`, and shared packages: supporting tools and libraries.
+- `packages/workers`: separate asynchronous Python workers and integrations; still referenced by compose and AWS deployment, so retirement requires a separate migration decision.
+- `packages/infra`: AWS/CDK infrastructure and deployment configuration; do not remove deployed resources.
+- `packages/internal`, `packages/contentful`, and shared packages: supporting tools and libraries; verify CI/deployment use before removal.
 
 ## Required backend flow
 
 Use this dependency direction for new features:
 
-`config router / app urls -> view or GraphQL resolver -> serializer/input validation -> service/use case -> repository/manager/ORM -> model`
+`config router / app urls -> REST view -> serializer/input validation -> service/use case -> repository/manager/ORM -> model`
 
 - **Routers** (`config/urls_api.py` and each app's `urls.py`) only map URLs to handlers. Do not put business logic in routers.
 - **Views/resolvers** authenticate, authorize, validate the request, call one use case, and format the response. They should remain thin.
@@ -30,6 +30,8 @@ For frontend features, follow:
 `route -> page/module -> feature component -> api client -> backend endpoint`
 
 Keep route definitions in `src/router.tsx`, HTTP behavior in `src/api`, and role/permission decisions enforced by the backend as well as reflected in the UI.
+
+The active frontend package is `packages/frontend`; do not introduce or document the obsolete `packages/webapp` path.
 
 ## Multi-tenancy and authorization
 
