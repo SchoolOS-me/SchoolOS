@@ -1,30 +1,16 @@
-ARG SB_MIRROR_REPOSITORY=''
-ARG SB_PULL_THROUGH_CACHE_REPOSITORY=''
-##
-# Chamber installation stage
-##
-
-FROM ${SB_MIRROR_REPOSITORY}segment/chamber:2 AS chamber
-
 ##
 # App build stage
 ##
-FROM ${SB_PULL_THROUGH_CACHE_REPOSITORY}python:3.11-slim-bullseye AS backend_build
+FROM python:3.11-slim-bookworm AS backend_build
 
 ENV PYTHONUNBUFFERED 1
 ENV PIP_NO_CACHE_DIR off
 
 
-RUN apt-get update && apt-get install -y gcc postgresql-client ca-certificates jq curl \
+RUN apt-get update && apt-get install -y gcc postgresql-client ca-certificates \
   && update-ca-certificates \
   && pip install --upgrade pip \
-  && pip install --no-cache-dir setuptools awscli==1.32.24
-
-
-RUN curl -fsS https://deb.nodesource.com/setup_20.x | bash - \
-  && apt-get --no-install-recommends install -y nodejs
-
-COPY --from=chamber /chamber /bin/chamber
+  && pip install --no-cache-dir setuptools
 
 WORKDIR /pkgs
 
@@ -43,7 +29,7 @@ FROM backend_build AS static_files
 ENV HASHID_FIELD_SALT='' \
     DJANGO_PARENT_HOST='' \
     DJANGO_SECRET_KEY='build' \
-    DB_CONNECTION='{"dbname":"build","username":"build","password":"build","host":"db","port":5432}' \
+    DB_CONNECTION='{"dbname":"build","username":"build","password":"build","host":"db","port":5432}'
 
 RUN ./scripts/runtime/build_static.sh
 
