@@ -5,9 +5,7 @@ try {
   _renderEmail = renderEmail;
 } catch {
   _renderEmail = (emailType, emailData) => {
-    const errorMsg =
-      'Email renderer script is missing. Make sure `pnpm nx run webapp-emails:build` is run earlier and' +
-      'packages/webapp-libs/webapp-emails/build/email-renderer/index.umd.js is copied into packages/backend/scripts/emails/renderer .';
+    const errorMsg = 'Email renderer script is missing from packages/backend/scripts/runtime/email/renderer.';
     if (process.env.DEBUG !== 'True') {
       throw Error(errorMsg);
     }

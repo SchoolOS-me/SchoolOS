@@ -5,14 +5,12 @@
 Thumbs.db
 
 ####################################
-# Node / Nx / JS
+# Node / JS
 ####################################
 node_modules/
 dist/
 tmp/
 /out-tsc/
-.nx/cache
-cdk.out
 coverage/
 npm-debug.log*
 yarn-error.log*
@@ -92,7 +90,7 @@ testem.log
 .sass-cache/
 
 ####################################
-# SaaS / Nx tooling
+# Project tooling
 ####################################
 .saas-boilerplate
 

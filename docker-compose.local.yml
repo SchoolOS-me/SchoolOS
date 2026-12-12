@@ -30,19 +30,6 @@ services:
     ports:
       - "8000:80"
 
-
-  localstack:
-    image: localstack/localstack:2.3.0
-    ports:
-      - "4566:4566"
-    environment:
-      SERVICES: serverless,events,cloudformation,ses,secretsmanager
-      DEFAULT_REGION: eu-west-1
-      AWS_ACCESS_KEY_ID: foo
-      AWS_SECRET_ACCESS_KEY: bar
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-
   mailcatcher:
     image: sj26/mailcatcher:v0.9.0
     ports:

@@ -29,17 +29,6 @@ class SuperAdminDashboardAPI(APIView):
         expired_subscriptions = expired_schools
         trial_subscriptions = trial_schools
 
-        try:
-            from djstripe import models as djstripe_models
-
-            active_subscriptions = djstripe_models.Subscription.objects.filter(status="active").count()
-            trial_subscriptions = djstripe_models.Subscription.objects.filter(status="trialing").count()
-            expired_subscriptions = djstripe_models.Subscription.objects.filter(
-                status__in=["canceled", "unpaid", "incomplete_expired"]
-            ).count()
-        except Exception:
-            pass
-
         admin_users = User.objects.filter(
             role=UserRole.SCHOOL_ADMIN,
             school__in=schools,

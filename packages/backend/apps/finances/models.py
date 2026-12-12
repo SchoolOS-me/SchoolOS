@@ -1,23 +1,22 @@
-from djstripe import models as djstripe_models
 from django.conf import settings
 from django.db import models
+from djstripe import models as djstripe_models
 
 from common.models.base_model import BaseModel
-from . import managers
 
 
 class Product(djstripe_models.Product):
+    """Historical proxy retained so existing finance migrations remain stable."""
+
     class Meta:
         proxy = True
-
-    objects = managers.ProductManager()
 
 
 class Price(djstripe_models.Price):
+    """Historical proxy retained so existing finance migrations remain stable."""
+
     class Meta:
         proxy = True
-
-    objects = managers.PriceManager()
 
 
 class FeePayment(BaseModel):

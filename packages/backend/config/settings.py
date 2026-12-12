@@ -51,18 +51,15 @@ ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", [])
 WSGI_APPLICATION = "config.wsgi.application"
 SENTRY_DSN = env_str("SENTRY_DSN")
 SENTRY_TRACES_SAMPLE_RATE = float(env_str("SENTRY_TRACES_SAMPLE_RATE", 0.2))
-LAMBDA_TASKS_BASE_HANDLER = env_str(
-    "LAMBDA_TASKS_BASE_HANDLER",
-    "common.tasks.LambdaTask",
-)
-WORKERS_EVENT_BUS_NAME = env_str("WORKERS_EVENT_BUS_NAME", None)
 OTP_AUTH_TOKEN_COOKIE = env_str("OTP_AUTH_TOKEN_COOKIE", "otp-auth-token-cookie")
 LANGUAGE_CODE = env_str("LANGUAGE_CODE", "en")
 TIME_ZONE = env_str("TIME_ZONE", "UTC")
 STATIC_URL = env_str("STATIC_URL", "/static/")
 DEFAULT_HOST = env_str("DEFAULT_HOST", "api")
-DJSTRIPE_FOREIGN_KEY_TO_FIELD = env_str("DJSTRIPE_FOREIGN_KEY_TO_FIELD", "id")
-DJSTRIPE_WEBHOOK_VALIDATION = env_str("DJSTRIPE_WEBHOOK_VALIDATION", "retrieve_event")
+# Historical finance migrations use dj-stripe tables. Keep only the settings
+# required for Django's migration graph; no Stripe API runtime is enabled.
+DJSTRIPE_FOREIGN_KEY_TO_FIELD = "id"
+DJSTRIPE_WEBHOOK_VALIDATION = "retrieve_event"
 EMAIL_BACKEND = env_str("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
 EMAIL_HOST = env_str("EMAIL_HOST", "")
 EMAIL_PORT = env_int("EMAIL_PORT", 587)
@@ -263,7 +260,11 @@ USE_TZ = True
 STATIC_ROOT = BASE_DIR / "static"
 
 STORAGES = {
-    "default": {"BACKEND": "common.storages.CustomS3Boto3Storage"},
+    "default": {
+        "BACKEND": "django.core.files.storage.FileSystemStorage"
+        if IS_LOCAL
+        else "common.storages.CustomS3Boto3Storage"
+    },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
     },
@@ -284,7 +285,6 @@ REST_FRAMEWORK = {
 }
 OPENAI_API_KEY = env_str("OPENAI_API_KEY", "")
 OPENAI_MODEL = env_str("OPENAI_MODEL", "gpt-3.5-turbo-instruct")
-STRIPE_ENABLED = env_bool("STRIPE_ENABLED", False)
 
 
 

@@ -2,7 +2,6 @@ from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
 from apps.accounts.constants import UserRole
-from apps.finances import constants as finance_constants
 from .models import School
 
 User = get_user_model()
@@ -69,28 +68,3 @@ class SchoolAdminCreateSerializer(serializers.Serializer):
             role=UserRole.SCHOOL_ADMIN,
             school=school,
         )
-
-
-class SchoolSubscriptionAssignSerializer(serializers.Serializer):
-    plan = serializers.ChoiceField(
-        choices=[
-            ("free", "Free"),
-            ("monthly", "Monthly"),
-            ("yearly", "Yearly"),
-            (finance_constants.FREE_PLAN.name, finance_constants.FREE_PLAN.name),
-            (finance_constants.MONTHLY_PLAN.name, finance_constants.MONTHLY_PLAN.name),
-            (finance_constants.YEARLY_PLAN.name, finance_constants.YEARLY_PLAN.name),
-        ]
-    )
-
-    def get_plan_config(self):
-        plan = self.validated_data["plan"]
-        mapping = {
-            "free": finance_constants.FREE_PLAN,
-            "monthly": finance_constants.MONTHLY_PLAN,
-            "yearly": finance_constants.YEARLY_PLAN,
-            finance_constants.FREE_PLAN.name: finance_constants.FREE_PLAN,
-            finance_constants.MONTHLY_PLAN.name: finance_constants.MONTHLY_PLAN,
-            finance_constants.YEARLY_PLAN.name: finance_constants.YEARLY_PLAN,
-        }
-        return mapping[plan]

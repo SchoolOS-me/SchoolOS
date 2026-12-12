@@ -20,7 +20,7 @@ class Tenant(TimestampedMixin, models.Model):
     - name: The name of the tenant.
     - slug: A URL-friendly version of the name.
     - type: The type of the tenant.
-    - billing_email: Address used for billing purposes and it is provided to Stripe
+    - billing_email: Address used for tenant billing/contact records.
     - members: Many-to-many relationship with users through TenantMembership.
 
     Methods:

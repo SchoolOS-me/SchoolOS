@@ -24,8 +24,6 @@ from apps.academics.models import (
     Teacher,
     TeachingAssignment,
 )
-from apps.finances.services import subscriptions
-from apps.finances.models import Price
 from apps.multitenancy.constants import TenantType
 from apps.multitenancy.models import Tenant
 from .models import School
@@ -33,7 +31,6 @@ from .serializers import (
     SchoolAdminCreateSerializer,
     SchoolCreateSerializer,
     SchoolSerializer,
-    SchoolSubscriptionAssignSerializer,
 )
 
 IMPORT_GROUP_FIELDS = {
@@ -667,52 +664,3 @@ class CurrentSchoolFileImportAPI(APIView):
         payload = {key: [] for key in IMPORT_GROUP_FIELDS}
         payload[import_group] = normalized_rows
         return Response(_run_school_bulk_import(school, payload), status=status.HTTP_200_OK)
-
-
-class SchoolSubscriptionAssignAPI(APIView):
-    def post(self, request, school_uuid):
-        if not _is_super_admin_or_open(request.user):
-            return Response({"detail": "Not allowed"}, status=status.HTTP_403_FORBIDDEN)
-
-        school = get_object_or_404(School, uuid=school_uuid)
-        if not school.tenant:
-            return Response({"detail": "School tenant is not configured."}, status=status.HTTP_400_BAD_REQUEST)
-
-        serializer = SchoolSubscriptionAssignSerializer(data=request.data)
-        if not serializer.is_valid():
-            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
-        plan_config = serializer.get_plan_config()
-        price = Price.objects.get_by_plan(plan_config)
-        if not price:
-            return Response(
-                {
-                    "detail": "Subscription skipped because the plan is not initialized yet.",
-                    "schedule_id": None,
-                    "plan": plan_config.name,
-                },
-                status=status.HTTP_200_OK,
-            )
-
-        schedule = subscriptions.get_schedule(tenant=school.tenant)
-        if schedule:
-            current_phase = subscriptions.get_current_schedule_phase(schedule)
-            current_phase["end_date"] = "now"
-            next_phase = {"items": [{"price": price.id}]}
-            schedule = subscriptions.update_schedule(
-                schedule,
-                phases=[current_phase, next_phase],
-            )
-        else:
-            schedule = subscriptions.create_schedule(
-                tenant=school.tenant,
-                price=price,
-            )
-
-        return Response(
-            {
-                "detail": "Subscription updated.",
-                "schedule_id": schedule.id,
-                "plan": plan_config.name,
-            }
-        )

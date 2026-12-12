@@ -132,20 +132,20 @@ Follow the [`Run existing project`](README.md#run-existing-project) guide on how
 
 Make sure that all tests are passing.
 
-Run lint, type-check and tests for every webapp package that has been changed:
+Run frontend checks from the repository root:
 
 For example:
 
 ```bash
-nx run webapp:lint
-nx run webapp:type-check
-nx run webapp:test
+pnpm frontend:lint
+pnpm frontend:type-check
+pnpm frontend:build
 ```
 
 Run tests for backend:
 
 ```bash
-nx run backend:test
+python -m pytest -q packages/backend
 ```
 
 ### Improving The Documentation
